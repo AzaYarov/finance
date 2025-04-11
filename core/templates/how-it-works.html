@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Қалай жұмыс істейді?</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <div class="logo">RoboSort</div>
+    <nav>
+      <a href="{% url 'home' %}">Басты бет</a>
+      <a href="{% url 'how_it_works_page' %}">Қалай жұмыс істейді?</a>
+      <a href="{% url 'applications' %}">Қолдану салалары</a>
+      <a href="{% url 'contact' %}">Кері байланыс</a>
+      <a href="{% url 'gallery' %}">Галерея</a>
+      <a href="{% url 'login' %}">Жеке кабинет</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>RoboSort қалай жұмыс істейді?</h1>
+    <p>RoboSort құрылғысы камералар мен сенсорлар арқылы қалдықтарды түсіріп, оларды арнайы алгоритммен таниды. Жасанды интеллект негізіндегі модель әртүрлі материалдарды — пластик, металл, қағаз, шыны және органикалық қалдықтарды ажырата алады.</p>
+  
+    <h2>Жұмыс процесі:</h2>
+    <ol>
+      <li>Камера объектіні түсіреді</li>
+      <li>Жасанды интеллект заттың түрін анықтайды</li>
+      <li>Сәйкес контейнерге қалдықты жібереді</li>
+      <li>Деректер бұлтқа жіберіледі (есепке алу үшін)</li>
+    </ol>
+  
+    <p>Барлық процесс 1–2 секунд ішінде автоматты түрде орындалады.</p>
+
+    <div class="video-wrapper">
+      <video width="70%" height="400" controls>
+        <source src="{% static 'videos/robosort.mp4' %}" type="video/mp4">
+        Сіздің браузер бұл видеоны қолдамайды.
+      </video>
+    </div>
+  </main>
+</body>
+</html>

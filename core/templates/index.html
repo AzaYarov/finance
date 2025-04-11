@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>RoboSort - Басты бет</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <div class="logo">RoboSort</div>
+    <nav>
+      <a href="{% url 'home' %}">Басты бет</a>
+      <a href="{% url 'how_it_works_page' %}">Қалай жұмыс істейді?</a>
+      <a href="{% url 'applications' %}">Қолдану салалары</a>
+      <a href="{% url 'contact' %}">Кері байланыс</a>
+      <a href="{% url 'gallery' %}">Галерея</a>
+      <a href="{% url 'login' %}">Жеке кабинет</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="text-content">
+        <h1>RoboSort – Қалдықтарды ақылды сұрыптаудың заманауи шешімі</h1>
+        <p>RoboSort — жасанды интеллект негізіндегі қалдықтарды автоматты түрде тану және сұрыптау жүйесі. Ол қоршаған ортаны қорғауға және адам еңбегін жеңілдетуге бағытталған.</p>
+  
+        <h3>Артықшылықтарымыз:</h3>
+        <ul>
+          <li>Жоғары дәлдікпен сұрыптау (95%+)</li>
+          <li>Энергияны аз тұтыну</li>
+          <li>Интеграцияға дайын модульдік құрылым</li>
+          <li>Күнделікті қызмет көрсету қажет емес</li>
+        </ul>
+      </div>
+      <div class="image">
+        <img src="{% static 'images/icon.png' %}" alt="Сұрыптаушы" style="width: 270px;">
+      </div>
+    </section>
+  
+    <section class="locations">
+      <h3>Орнатуға ыңғайлы жерлер:</h3>
+      <ul>
+        <li>Білім беру мекемелері (мектептер, ЖОО)</li>
+        <li>Сауда және ойын-сауық орталықтары</li>
+        <li>Өндірістік кешендер мен зауыттар</li>
+        <li>Қоғамдық мекемелер (ауруханалар, әкімдіктер)</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Кіру</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <div class="logo">RoboSort</div>
+    <nav>
+      <a href="{% url 'home' %}">Басты бет</a>
+      <a href="{% url 'how_it_works_page' %}">Қалай жұмыс істейді?</a>
+      <a href="{% url 'applications' %}">Қолдану салалары</a>
+      <a href="{% url 'contact' %}">Кері байланыс</a>
+      <a href="{% url 'gallery' %}">Галерея</a>
+      <a href="{% url 'login' %}">Жеке кабинет</a>
+    </nav>
+  </header>
+
+  <main class="contact-section">
+    <h1>Кіру</h1>
+    <p>Жеке кабинетке кіру үшін логин мен құпиясөзді енгізіңіз:</p>
+
+    <form method="post" class="contact-form">
+      {% csrf_token %}
+      <label>Логин:
+        <input type="text" name="username" required>
+      </label>
+
+      <label>Құпиясөз:
+        <input type="password" name="password" required>
+      </label>
+
+      <button type="submit">Кіру</button>
+    </form>
+
+    {% if error %}
+      <p style="color: red; margin-top: 10px;">Қате логин немесе құпиясөз!</p>
+    {% endif %}
+
+    <p style="margin-top: 20px;">Жаңа аккаунтыңыз жоқ па?
+      <a href="{% url 'register' %}"><strong>Тіркелу</strong></a>
+    </p>
+  </main>
+</body>
+</html>

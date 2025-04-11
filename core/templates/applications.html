@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Қолдану салалары</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <div class="logo">RoboSort</div>
+    <nav>
+      <a href="{% url 'home' %}">Басты бет</a>
+      <a href="{% url 'how_it_works_page' %}">Қалай жұмыс істейді?</a>
+      <a href="{% url 'applications' %}">Қолдану салалары</a>
+      <a href="{% url 'contact' %}">Кері байланыс</a>
+      <a href="{% url 'gallery' %}">Галерея</a>
+      <a href="{% url 'login' %}">Жеке кабинет</a>
+    </nav>
+  </header>
+
+  <main>
+    <section style="display: flex; align-items: center; gap: 40px; max-width: 1000px; margin: auto; padding: 40px 20px;">
+      <div style="flex: 2;">
+        <h2>Өндірістік кешендер</h2>
+        <p>
+          RoboSort зауыттар мен өндірістік орындарда қалдықтарды автоматты түрде сұрыптап, қызметкерлердің жұмысын жеңілдетеді әрі экологиялық стандарттарды сақтауға көмектеседі.
+        </p>
+      </div>
+      <div style="flex: 1; text-align: center;">
+        <img src="{% static 'images/robot-sorter.png' %}" alt="RoboSort өндірісте" style="max-width: 100px;">
+      </div>
+    </section>
+      
+    <h1>RoboSort қолдану салалары</h1>
+    <p>RoboSort құрылғысы әртүрлі салада тиімді қолданылады:</p>
+    <ul>
+      <li><strong>Білім беру мекемелері:</strong> оқушылар мен студенттерге экологиялық мәдениетті үйрету</li>
+      <li><strong>Қоғамдық орындар:</strong> автоматты тазалық жүйесін енгізу</li>
+      <li><strong>Өндірістік кешендер:</strong> қалдықтарды басқару шығындарын азайту</li>
+      <li><strong>Супермаркеттер мен сауда орталықтары:</strong> тұтынушылардың экологиялық жауапкершілігін арттыру</li>
+    </ul>
+  
+    <h2>Жоба артықшылықтары:</h2>
+    <ul>
+      <li>Мемлекеттік және жеке секторға бейімделген</li>
+      <li>Модульдік жүйе – масштабтауға болады</li>
+      <li>Деректерді жинау және талдау мүмкіндігі</li>
+    </ul>
+  </main>
+</body>
+</html>

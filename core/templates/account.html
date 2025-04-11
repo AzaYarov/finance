@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Жеке кабинет</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .user-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(255,255,255,0.1);
+      font-size: 16px;
+    }
+    .logout-form button {
+      background: #cc3333;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .logout-form button:hover {
+      background: #a30000;
+    }
+  </style>
+</head>
+<body class="frosted-bg">
+  <header>
+    <div class="logo">RoboSort</div>
+    <nav>
+      <a href="{% url 'home' %}">Басты бет</a>
+      <a href="{% url 'how_it_works_page' %}">Қалай жұмыс істейді?</a>
+      <a href="{% url 'applications' %}">Қолдану салалары</a>
+      <a href="{% url 'contact' %}">Кері байланыс</a>
+      <a href="{% url 'gallery' %}">Галерея</a>
+  
+
+    </nav>
+  </header>
+
+  <div class="user-panel">
+    <span>Сіз кірдіңіз: <strong>{{ request.user.username }}</strong></span>
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+      {% csrf_token %}
+      <button type="submit">Шығу</button>
+    </form>
+  </div>
+
+  <main>
+    <section class="contact-glass">
+      <h1>Сәлем, {{ request.user.username }}!</h1>
+      <p>Бұл сіздің жеке кабинетіңіз. Мұнда сіз сұрыптау статистикасын, құрылғы статустарын және басқа ақпаратты көре аласыз.</p>
+
+      <ul style="margin-top: 20px;">
+        <li>Сұрыптау құрылғылары: 3</li>
+        <li>Соңғы байланыс: бүгін, 17:45</li>
+        <li>Тазалау тиімділігі: 96%</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
