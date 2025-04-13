@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Тіркелу</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="register-page">
+  <header>
+    <div class="logo">RoboSort</div>
+    <nav>
+      <a href="{% url 'home' %}">Басты бет</a>
+      <a href="{% url 'how_it_works_page' %}">Қалай жұмыс істейді?</a>
+      <a href="{% url 'applications' %}">Қолдану салалары</a>
+      <a href="{% url 'contact' %}">Кері байланыс</a>
+      <a href="{% url 'gallery' %}">Галерея</a>
+      <a href="{% url 'login' %}">Кіру</a>
+      
+    </nav>
+  </header>
+
+  <main class="register-main">
+    <section class="contact-section glass-box">
+      <h1>Тіркелу</h1>
+      <p>Жаңа аккаунт жасау үшін email мен құпиясөзді енгізіңіз:</p>
+
+      <form method="post" class="contact-form">
+        {% csrf_token %}
+        <label>Email:
+          {{ form.email }}
+        </label>
+
+        <label>Құпиясөз:
+          {{ form.password1 }}
+        </label>
+
+        <label>Құпиясөзді растау:
+          {{ form.password2 }}
+        </label>
+
+        <button type="submit">Тіркелу</button>
+      </form>
+
+      {% if form.errors %}
+        <ul class="errorlist">
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <p style="margin-top: 10px;">Аккаунтыңыз бар ма? <a href="{% url 'login' %}"><strong>Кіру</strong></a></p>
+    </section>
+  </main>
+</body>
+</html>

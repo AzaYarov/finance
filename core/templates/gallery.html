@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Галерея</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+    .gallery img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">RoboSort</div>
+    <nav>
+      <a href="{% url 'home' %}">Басты бет</a>
+      <a href="{% url 'how_it_works_page' %}">Қалай жұмыс істейді?</a>
+      <a href="{% url 'applications' %}">Қолдану салалары</a>
+      <a href="{% url 'contact' %}">Кері байланыс</a>
+      <a href="{% url 'gallery' %}">Галерея</a>
+      <a href="{% url 'login' %}">Жеке кабинет</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>RoboSort жүйесінің көріністері</h1>
+    <div class="gallery">
+      <img src="{% static 'images/process1.png' %}" alt="Қалдықтарды тану камерасы">
+      <img src="{% static 'images/process2.png' %}" alt="Жасанды интеллект жүйесі">
+      <img src="{% static 'images/process3.png' %}" alt="Сұрыптау құрылғысы">
+      <img src="{% static 'images/process4.png' %}" alt="Бұлтты деректер жүйесі">
+      <img src="{% static 'images/process5.png' %}" alt="Бұлтты деректер жүйесі">
+      <img src="{% static 'images/process6.png' %}" alt="Бұлтты деректер жүйесі">
+    </div>
+  </main>
+</body>
+</html>
