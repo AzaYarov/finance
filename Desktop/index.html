@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Финансовый трекер</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f3f6fb;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 380px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    h2, h3 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      background-color: #0b84ff;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #096ed1;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    li {
+      background: #f0f4ff;
+      margin-bottom: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    canvas {
+      margin-top: 20px;
+      border-radius: 12px;
+      background: #f9f9f9;
+      padding: 10px;
+    }
+    .progress-bar {
+      width: 100%;
+      background: #eee;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      height: 20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #0b84ff;
+      width: 0%;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 12px;
+      line-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Баланс: <span id="balance">₸ 0</span></h2>
+
+    <!-- Прогресс к цели -->
+    <label>Цель накоплений:</label>
+    <input type="number" id="goalInput" placeholder="₸ 100000">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill">0%</div>
+    </div>
+
+    <hr>
+
+    <!-- Доход -->
+    <h3>Добавить доход</h3>
+    <label>Выберите день:</label>
+    <select id="dayType">
+      <option value="weekday">Будний (₸1930/час)</option>
+      <option value="holiday">Праздничный (₸2895/час)</option>
+    </select>
+
+    <label>Часы:</label>
+    <input type="number" id="hours" placeholder="0">
+    <button id="addIncomeBtn">Добавить доход</button>
+
+    <!-- Расход -->
+    <h3>Добавить расход</h3>
+    <label>Сумма:</label>
+    <input type="number" id="expenseAmount" placeholder="₸ 0">
+    <label>Категория:</label>
+    <select id="expenseCategory">
+      <option value="Еда">Еда</option>
+      <option value="Транспорт">Транспорт</option>
+      <option value="Одежда">Одежда</option>
+      <option value="Другое">Другое</option>
+    </select>
+    <button id="addExpenseBtn">Добавить расход</button>
+
+    <h3>Список операций:</h3>
+    <ul id="txList"></ul>
+
+    <h3>График доходов:</h3>
+    <canvas id="incomeChart" width="350" height="200"></canvas>
+
+    <h3>Расходы по категориям:</h3>
+    <canvas id="expenseChart" width="350" height="200"></canvas>
+  </div>
+
+  <script>
+    window.onload = function() {
+      let balance = 0;
+      let goal = 100000;
+      const HOURS_RATE = { weekday: 1930, holiday: 2895 };
+      const incomeLabels = [];
+      const incomeData = [];
+      const expenses = { "Еда":0, "Транспорт":0, "Одежда":0, "Другое":0 };
+
+      const balanceEl = document.getElementById('balance');
+      const progressFill = document.getElementById('progressFill');
+      const goalInput = document.getElementById('goalInput');
+      const txList = document.getElementById('txList');
+
+      const addIncomeBtn = document.getElementById('addIncomeBtn');
+      const addExpenseBtn = document.getElementById('addExpenseBtn');
+
+      const ctxIncome = document.getElementById('incomeChart').getContext('2d');
+      const incomeChart = new Chart(ctxIncome, {
+        type: 'line',
+        data: {
+          labels: incomeLabels,
+          datasets: [{
+            label: 'Доходы',
+            data: incomeData,
+            fill: true,
+            backgroundColor: 'rgba(11,132,255,0.1)',
+            borderColor: 'rgb(11,132,255)',
+            tension: 0.3,
+            pointRadius: 5
+          }]
+        },
+        options: { responsive:true, scales:{y:{beginAtZero:true}} }
+      });
+
+      const ctxExpense = document.getElementById('expenseChart').getContext('2d');
+      const expenseChart = new Chart(ctxExpense, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(expenses),
+          datasets: [{
+            data: Object.values(expenses),
+            backgroundColor: ['#ff6384','#36a2eb','#ffce56','#8e44ad']
+          }]
+        },
+        options: { responsive:true }
+      });
+
+      function updateBalanceDisplay() {
+        balanceEl.textContent = `₸ ${balance.toLocaleString()}`;
+        const percent = goal>0 ? Math.min((balance/goal)*100,100) : 0;
+        progressFill.style.width = percent+'%';
+        progressFill.textContent = Math.floor(percent)+'%';
+      }
+
+      // Установка цели
+      goalInput.addEventListener('change', () => {
+        const val = Number(goalInput.value);
+        if(val>0) goal = val;
+        updateBalanceDisplay();
+      });
+
+      // Добавить доход
+      addIncomeBtn.addEventListener('click', () => {
+        const dayType = document.getElementById('dayType').value;
+        const hours = Number(document.getElementById('hours').value);
+        if(hours<=0){ alert('Введите количество часов'); return; }
+
+        const amount = hours * HOURS_RATE[dayType];
+        balance += amount;
+        updateBalanceDisplay();
+
+        const now = new Date();
+        const dateLabel = `${now.getDate()}/${now.getMonth()+1}`;
+        incomeLabels.push(dateLabel);
+        incomeData.push(amount);
+        incomeChart.update();
+
+        const li = document.createElement('li');
+        li.textContent = `${dayType==='weekday'?'Будний':'Праздничный'} день — ${hours}ч — +₸ ${amount.toLocaleString()}`;
+        txList.appendChild(li);
+
+        document.getElementById('hours').value='';
+      });
+
+      // Добавить расход
+      addExpenseBtn.addEventListener('click', () => {
+        const amount = Number(document.getElementById('expenseAmount').value);
+        const category = document.getElementById('expenseCategory').value;
+        if(amount<=0){ alert('Введите сумму расхода'); return; }
+
+        balance -= amount;
+        updateBalanceDisplay();
+
+        expenses[category] += amount;
+        expenseChart.data.datasets[0].data = Object.values(expenses);
+        expenseChart.update();
+
+        const li = document.createElement('li');
+        li.textContent = `Расход: ${category} — ₸ ${amount.toLocaleString()}`;
+        txList.appendChild(li);
+
+        document.getElementById('expenseAmount').value='';
+      });
+
+      updateBalanceDisplay();
+    };
+  </script>
+</body>
+</html>
